@@ -1096,7 +1096,8 @@ section {
 }
 
 .donate-card.paypal::before,
-.donate-card.stripe::before {
+.donate-card.stripe::before,
+.donate-card.github::before {
   content: '';
   position: absolute;
   top: 0; right: 0;
@@ -1110,6 +1111,7 @@ section {
 
 .donate-card.paypal::before { background: rgba(0, 112, 224, 0.4); }
 .donate-card.stripe::before { background: rgba(99, 91, 255, 0.4); }
+.donate-card.github::before { background: rgba(234, 74, 170, 0.4); }
 
 .donate-card-head {
   display: flex;
@@ -1156,6 +1158,11 @@ section {
 
 .donate-btn.stripe {
   background: linear-gradient(135deg, #635bff 0%, #4f46e5 100%);
+  color: white;
+}
+
+.donate-btn.github {
+  background: linear-gradient(135deg, #ea4aaa 0%, #db2777 100%);
   color: white;
 }
 
