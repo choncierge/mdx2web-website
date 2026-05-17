@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mdx2web — MDX to Web. Local. Free. Yours.</title>
+  <meta name="description" content="mdx2web is a free macOS desktop tool that validates MDX content locally and exports it as a static website. No cloud. No subscription." />
+  <meta name="theme-color" content="#0a0a14" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="mdx2web — MDX to Web. Local. Free." />
+  <meta property="og:description" content="Validate MDX locally and export it as a static website. Native macOS app by IT Choncierge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:url" content="https://mdx2web.choncierge.de/en.html" />
+  <meta property="og:image" content="https://mdx2web.choncierge.de/mdx2web-logo.svg" />
+
+  <!-- Canonical + hreflang  (TODO: domain anpassen wenn final) -->
+  <link rel="canonical" href="https://mdx2web.choncierge.de/en.html" />
+  <link rel="alternate" hreflang="de" href="https://mdx2web.choncierge.de/" />
+  <link rel="alternate" hreflang="en" href="https://mdx2web.choncierge.de/en.html" />
+  <link rel="alternate" hreflang="fr" href="https://mdx2web.choncierge.de/fr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mdx2web.choncierge.de/" />
+
+  <!-- Structured data (SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "mdx2web",
+    "description": "Free macOS desktop tool that validates MDX content locally and exports it as a static website.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS 13+",
+    "softwareVersion": "0.1.0",
+    "inLanguage": ["de", "en", "fr"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "IT Choncierge",
+      "url": "https://choncierge.de"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Brand favicon — actual mdx2web logo -->
+  <link rel="icon" type="image/svg+xml" href="mdx2web-logo.svg" />
+  <link rel="apple-touch-icon" href="mdx2web-logo.svg" />
+</head>
+<body>
+
+  <!-- ====================  NAV  ==================== -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-mark"><img src="mdx2web-logo.svg" alt="" /></span>
+        <span>mdx2web</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#donate">Donate</a></li>
+        <li><a href="#games">Game Center</a></li>
+      </ul>
+      <div class="lang-switch" aria-label="Switch language">
+        <a href="index.html">DE</a><span class="sep">·</span><a href="en.html" class="active">EN</a><span class="sep">·</span><a href="fr.html">FR</a>
+      </div>
+      <a href="#download" class="nav-cta">Get the app ↓</a>
+    </div>
+  </nav>
+
+  <!-- ====================  HERO  ==================== -->
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-pill">v0.1.0</span>
+        <span>Beta for macOS · available now</span>
+      </div>
+
+      <div class="hero-logo">
+        <img src="mdx2web-logo.svg" alt="mdx2web logo" width="132" height="132" />
+      </div>
+
+      <h1>
+        MDX <span class="accent">to Web</span>.<br />
+        Local. Free. Yours.
+      </h1>
+
+      <p class="hero-tagline">
+        Validate MDX content and export it as a static website — on your Mac, no cloud needed.
+      </p>
+      <p class="hero-subline">
+        No cloud<span class="dot">·</span>No subscription<span class="dot">·</span>No bullshit
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#download" class="btn btn-primary">
+          Download for free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </a>
+        <a href="#donate" class="btn btn-secondary">
+          Donate &amp; Support
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================  FEATURES  ==================== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">// what is mdx2web?</span>
+        <h2 class="section-title">One app. Four honest <span class="gradient-text">promises</span>.</h2>
+        <p class="section-subtitle">
+          mdx2web is a native macOS app that takes your MDX files and turns them into a finished
+          static website — no pipeline, no CI, no account.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal local">
+          <div class="feature-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#bd4abf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3>Local export</h3>
+          <p>Build runs on your Mac. Output is a folder with HTML, CSS and assets — ready to deploy.</p>
+        </article>
+
+        <article class="feature-card reveal offline">
+          <div class="feature-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>
+              <line x1="2" y1="2" x2="22" y2="22" stroke="#ff5555"/>
+            </svg>
+          </div>
+          <h3>No server dependency</h3>
+          <p>Airplane mode on? Doesn't matter. mdx2web needs no API, no account, no login. Period.</p>
+        </article>
+
+        <article class="feature-card reveal native">
+          <div class="feature-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><rect x="3" y="9" width="18" height="12" rx="2"/><circle cx="12" cy="15" r="2"/>
+            </svg>
+          </div>
+          <h3>Native macOS app</h3>
+          <p>Real desktop app, not an Electron brick. Fast, quiet, fits right into your workflow.</p>
+        </article>
+
+        <article class="feature-card reveal mdx">
+          <div class="feature-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#50fa7b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>
+            </svg>
+          </div>
+          <h3>MDX + Markdown</h3>
+          <p>Frontmatter, components, syntax highlighting, validation — all included, all offline.</p>
+        </article>
+      </div>
+
+      <!-- Demo: animated app-window mockup (MDX editor ⇄ live preview) -->
+      <div class="demo-preview reveal">
+        <div class="demo-preview-inner">
+
+          <div class="app-mockup">
+            <div class="app-mockup-bar">
+              <span class="demo-dot r"></span>
+              <span class="demo-dot y"></span>
+              <span class="demo-dot g"></span>
+              <span class="title">mdx2web · docs/getting-started.mdx</span>
+              <span class="live">LIVE</span>
+            </div>
+            <div class="app-mockup-body">
+              <div class="app-pane editor">
+                <span class="pane-tab">getting-started.mdx</span>
+<pre><span class="mdx-comment">---</span>
+<span class="mdx-prop">title</span>: <span class="mdx-str">"Getting Started"</span>
+<span class="mdx-prop">order</span>: <span class="mdx-str">1</span>
+<span class="mdx-comment">---</span>
+
+<span class="mdx-h"># Getting Started</span>
+
+Welcome to <span class="mdx-tag">**mdx2web**</span>.
+
+<span class="mdx-h">## Quick start</span>
+
+- Fast
+- Local
+- Free
+
+Run <span class="mdx-tag">`mdx2web build`</span><span class="blink"></span></pre>
+              </div>
+
+              <div class="app-pane preview">
+                <span class="pane-tab">preview · localhost:4200</span>
+                <span class="badge">Docs</span>
+                <h1>Getting Started</h1>
+                <p>Welcome to <strong>mdx2web</strong>.</p>
+                <h2>Quick start</h2>
+                <ul>
+                  <li>Fast</li>
+                  <li>Local</li>
+                  <li>Free</li>
+                </ul>
+                <p>Run <code>mdx2web build</code></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-window">
+            <div class="demo-window-bar">
+              <span class="demo-dot r"></span>
+              <span class="demo-dot y"></span>
+              <span class="demo-dot g"></span>
+              <span class="demo-window-title">~ mdx2web — exporting</span>
+            </div>
+            <div class="demo-window-body">
+              <span class="cmd-line"><span class="cmd-prompt">$</span> mdx2web build <span class="cmd-flag">./docs</span> <span class="cmd-flag">--out ./dist</span></span>
+              <span class="cmd-line">→ scanning content…  <span class="cmd-ok">42 files</span></span>
+              <span class="cmd-line">→ validating MDX…    <span class="cmd-ok">ok</span></span>
+              <span class="cmd-line">→ rendering site…    <span class="cmd-ok">3.1s</span></span>
+              <span class="cmd-line"><span class="cmd-ok">✓</span> exported → <span class="cmd-flag">./dist</span>  (1.4 MB)</span>
+            </div>
+          </div>
+
+          <p class="demo-caption">// real screen recording coming in the next release</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================  DOWNLOAD  ==================== -->
+  <section class="download" id="download">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <span class="section-label">// download</span>
+        <h2 class="section-title">Grab <span class="gradient-text">it</span>. Build something.</h2>
+        <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">
+          Beta version, fresh from the workshop. Runs on modern macOS, needs Node.js at runtime.
+        </p>
+      </div>
+
+      <div class="download-box reveal">
+        <span class="download-platform">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 12.7c0-3 2.5-4.4 2.6-4.5-1.4-2-3.6-2.3-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-3.9-1.1-2 0-3.9 1.2-4.9 3-2.1 3.6-.5 9 1.5 11.9 1 1.4 2.2 3 3.7 2.9 1.5-.1 2.1-.9 3.9-.9s2.3.9 3.9.9c1.6 0 2.6-1.4 3.6-2.9 1.1-1.6 1.6-3.3 1.6-3.4-.1 0-3-1.2-3-4.6zM14.6 4.2c.8-1 1.4-2.4 1.2-3.7-1.2.1-2.7.8-3.5 1.8-.7.9-1.4 2.3-1.2 3.6 1.3.1 2.7-.7 3.5-1.7z"/></svg>
+          macOS · Universal Binary
+        </span>
+        <h3 class="download-title">mdx2web Beta — free.</h3>
+        <p class="download-desc">
+          One ZIP, one app. Double-click and go. No installer, no auto-updater,
+          no telemetry.
+        </p>
+
+        <div class="download-filename">
+          <svg class="file-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          mdx2web-0.1.0-desktop-beta-macos.zip
+        </div>
+
+        <div class="download-cta">
+          <!--
+            ▼ DOWNLOAD URL ▼
+            URL pattern:  https://github.com/{org}/{repo}/releases/download/{tag}/{file}
+            On bump:      change in all 3 language files (index/en/fr) — replace version (0.1.0).
+            Tip:          `sed -i '' 's|v0.1.0|v0.2.0|g; s|0.1.0-desktop|0.2.0-desktop|g' *.html`
+          -->
+          <a class="btn btn-download" id="download-btn"
+             href="https://github.com/choncierge/mdx2web/releases/download/v0.1.0/mdx2web-0.1.0-desktop-beta-macos.zip"
+             download="mdx2web-0.1.0-desktop-beta-macos.zip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download .zip · ~ 28 MB
+          </a>
+        </div>
+
+        <div class="download-notes">
+          <span class="download-badge"><span class="dot-live"></span> macOS 13+</span>
+          <span class="download-badge">Node.js 20+</span>
+          <span class="download-badge">Apple Silicon &amp; Intel</span>
+          <span class="download-badge">No telemetry</span>
+        </div>
+
+        <p class="download-disclaimer">
+          Beta software. No auto-updater. Feedback &amp; bug reports welcome.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================  DONATE  ==================== -->
+  <section class="donate" id="donate">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">// donate</span>
+        <h2 class="section-title">Coffee Counter <span class="gradient-text-sunset">☕</span></h2>
+        <p class="section-subtitle">
+          The tool is and stays free. A donation keeps the developer awake
+          and the server running. Every espresso counts.
+        </p>
+      </div>
+
+      <div class="donate-grid">
+        <article class="donate-card paypal reveal">
+          <div class="donate-card-head">
+            <div class="donate-card-icon" style="color:#0070e0;">PP</div>
+            <h3>PayPal</h3>
+          </div>
+          <p>One-click donation in your currency. Classic, fast, familiar.</p>
+          <!-- TODO: Confirm final PayPal link with Choncierge -->
+          <a href="https://paypal.me/choncierge" target="_blank" rel="noopener" class="donate-btn paypal">
+            Donate with PayPal →
+          </a>
+        </article>
+
+        <article class="donate-card stripe reveal">
+          <div class="donate-card-head">
+            <div class="donate-card-icon" style="color:#635bff;">S</div>
+            <h3>Stripe</h3>
+          </div>
+          <p>Credit card or Apple Pay — any amount, one-time or monthly.</p>
+          <!-- TODO: Add Stripe payment link once configured (https://buy.stripe.com/…) -->
+          <a href="#" data-stripe-todo class="donate-btn stripe">
+            Donate with Stripe →
+          </a>
+        </article>
+      </div>
+
+      <div class="coffee-counter reveal">
+        <div class="coffee-counter-head">
+          <span class="coffee-counter-title">☕ Coffee goal · May</span>
+          <span class="coffee-counter-value">42% · 21 / 50 cups</span>
+        </div>
+        <div class="coffee-progress">
+          <div class="coffee-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================  GAME CENTER  ==================== -->
+  <section class="games" id="games">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">// game center 🎮</span>
+        <h2 class="section-title">We don't just code tools — we code <span class="gradient-text-sunset">fun</span> too.</h2>
+        <p class="section-subtitle">
+          Classic browser games, playable right here. No downloads, no ads.
+          Just arrow keys and good vibes.
+        </p>
+      </div>
+
+      <div class="games-tabs reveal" id="games-tabs">
+        <!-- tabs are injected by games.js -->
+      </div>
+
+      <div class="game-stage reveal">
+        <div class="game-stage-inner">
+          <div class="game-canvas-wrap">
+            <canvas id="game-canvas" width="800" height="600" aria-label="mdx2web mini game canvas"></canvas>
+          </div>
+          <aside class="game-sidebar">
+            <div class="game-info-card">
+              <h4>Score</h4>
+              <div class="big" id="game-score">0</div>
+            </div>
+            <div class="game-info-card">
+              <h4>Level</h4>
+              <div class="big" id="game-level">1</div>
+            </div>
+            <div class="game-info-card">
+              <h4>Controls</h4>
+              <div id="game-controls">
+                <!-- injected per active game -->
+              </div>
+            </div>
+            <p class="game-help-line">
+              Click the game, then use keyboard · Pause:&nbsp;P · Restart:&nbsp;R
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================  FOOTER  ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.1rem;">
+            <span class="nav-logo-mark"><img src="mdx2web-logo.svg" alt="" /></span>
+            <span>mdx2web</span>
+          </div>
+          <p>
+            A tool by <a href="https://choncierge.de" target="_blank" rel="noopener" style="color:var(--c-electric);">IT Choncierge</a>.
+            Open beta. Made with espresso and way too much CSS.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Product</h5>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#games">Game Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Links</h5>
+          <ul>
+            <li><a href="https://github.com/choncierge/DocsTemplate" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://choncierge.de" target="_blank" rel="noopener">choncierge.de</a></li>
+            <li><a href="mailto:hi@choncierge.de">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="signature">Made with ☕ + 🎮 + way too much CSS by IT Choncierge</span>
+        <span class="easter-hint" title="↑ ↑ ↓ ↓ ← → ← → B A">// ↑↑↓↓←→←→BA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Confetti canvas (overlay, fixed) -->
+  <canvas id="confetti-canvas" width="800" height="600"></canvas>
+
+  <!-- Konami toast -->
+  <div class="konami-toast" id="konami-toast">
+    🎉 KONAMI! You found the secret mode. The Game Center is waiting for you.
+  </div>
+
+  <!-- ====================  SCRIPTS  ==================== -->
+  <script>
+  /* ---------- Reveal-on-scroll via IntersectionObserver ---------- */
+  (function () {
+    const reveals = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      reveals.forEach(el => el.classList.add('in-view'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  })();
+
+  /* ---------- Hero particles ---------- */
+  (function () {
+    const canvas = document.getElementById('particle-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let raf = null;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function size() {
+      const hero = canvas.parentElement;
+      const rect = hero.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.scale(dpr, dpr);
+      initParticles(rect.width, rect.height);
+    }
+
+    function initParticles(w, h) {
+      const count = Math.max(30, Math.floor((w * h) / 22000));
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.4,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          hue: Math.random() < 0.5 ? '#6b5ce7' : (Math.random() < 0.5 ? '#bd4abf' : '#00d4ff'),
+          a: Math.random() * 0.5 + 0.25
+        });
+      }
+    }
+
+    function draw() {
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 110 * 110) {
+            const alpha = (1 - d2 / (110 * 110)) * 0.18;
+            ctx.strokeStyle = `rgba(120, 100, 220, ${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.fillStyle = p.hue;
+        ctx.globalAlpha = p.a;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(draw);
+    }
+
+    size();
+    draw();
+    let resizeT;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(size, 150);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) draw();
+    });
+  })();
+
+  /* ---------- Confetti on download click ---------- */
+  (function () {
+    const btn = document.getElementById('download-btn');
+    const canvas = document.getElementById('confetti-canvas');
+    if (!btn || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function sizeCanvas() {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+    }
+    sizeCanvas();
+    window.addEventListener('resize', sizeCanvas);
+
+    const colors = ['#6b5ce7', '#bd4abf', '#00d4ff', '#50fa7b', '#f1fa8c', '#ff6b9d', '#ffb86c'];
+    let pieces = [];
+    let running = false;
+
+    function burst(x, y) {
+      const n = 140;
+      for (let i = 0; i < n; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 8 + 3;
+        pieces.push({
+          x: x * dpr,
+          y: y * dpr,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          g: 0.18 + Math.random() * 0.1,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.3,
+          w: (Math.random() * 6 + 4) * dpr,
+          h: (Math.random() * 10 + 6) * dpr,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 0,
+          maxLife: 120 + Math.random() * 60
+        });
+      }
+      if (!running) { running = true; animate(); }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter(p => p.life < p.maxLife);
+      pieces.forEach(p => {
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        p.life++;
+        const alpha = 1 - (p.life / p.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (pieces.length > 0) requestAnimationFrame(animate);
+      else { running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+
+    btn.addEventListener('click', (e) => {
+      const rect = btn.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      // Link navigates naturally — confetti is just visual sugar.
+    });
+  })();
+
+  /* ---------- Konami code ---------- */
+  (function () {
+    const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let i = 0;
+    const toast = document.getElementById('konami-toast');
+    window.addEventListener('keydown', (e) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === code[i]) {
+        i++;
+        if (i === code.length) {
+          i = 0;
+          toast.classList.add('show');
+          const rect = { left: window.innerWidth/2 - 20, top: window.innerHeight/2 - 20, width: 40, height: 40 };
+          window.dispatchEvent(new CustomEvent('konami-burst', { detail: rect }));
+          setTimeout(() => toast.classList.remove('show'), 3800);
+          setTimeout(() => document.getElementById('games').scrollIntoView({ behavior: 'smooth' }), 800);
+        }
+      } else {
+        i = 0;
+      }
+    });
+  })();
+
+  /* ---------- Nav shadow on scroll ---------- */
+  (function () {
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) nav.style.background = 'rgba(10, 10, 20, 0.85)';
+      else nav.style.background = 'rgba(10, 10, 20, 0.55)';
+    }, { passive: true });
+  })();
+
+  /* Game tab/canvas wiring lives in games.js */
+  </script>
+
+  <!-- Game Center -->
+  <script src="games.js" defer></script>
+
+</body>
+</html>

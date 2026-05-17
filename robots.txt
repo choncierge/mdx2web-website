@@ -1,0 +1,7 @@
+# mdx2web — robots.txt
+# Allow everything; point crawlers at the sitemap.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mdx2web.choncierge.de/sitemap.xml
